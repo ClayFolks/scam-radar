@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #efeae0;
+  --bg-elev: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #e3dacb;
+  --accent: #0c6b52;
+  --accent-ink: #f4fff9;
+  --gold: #a16207;
+  --danger: #9f1d1d;
+  --warn: #8a4b08;
+  --ok: #0c6b52;
+  --mark: #ffe3a3;
+  --shadow: 0 18px 50px rgba(48, 36, 16, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121410;
+  --bg-elev: #1c201b;
+  --ink: #f6f1e6;
+  --muted: #c0b8a8;
+  --line: #31362e;
+  --accent: #3ddc97;
+  --accent-ink: #082117;
+  --gold: #f0c14d;
+  --danger: #ff9b90;
+  --warn: #f0b429;
+  --ok: #3ddc97;
+  --mark: #6a5420;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 420px at 0% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+      radial-gradient(700px 360px at 100% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 50%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: Fraunces, Georgia, ui-serif, serif;
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--mark);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .topbar {
+    background: var(--bg);
+  }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.65rem 1.15rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink);
+  }
+
+  .chip {
+    min-height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 0.4rem 0.9rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-link,
+  .nav-tab {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    color: var(--muted);
+    font-weight: 650;
+  }
+
+  .nav-tab {
+    width: 100%;
+    padding-inline: 0.2rem;
+    font-size: 0.82rem;
+  }
+
+  .nav-link[aria-current='page'],
+  .nav-tab[aria-current='page'] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .composer-wrap {
+    border-radius: 1.1rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 0.85rem 1rem;
+  }
+
+  .composer-wrap:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .composer {
+    width: 100%;
+    min-height: 12rem;
+    resize: vertical;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.55;
+  }
+
+  .composer:focus {
+    outline: none;
+  }
+
+  .choice {
+    min-height: 4rem;
+    border-radius: 1.2rem;
+    border: 2px solid var(--line);
+    background: var(--bg-elev);
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  .choice:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+
+  .choice-scam {
+    color: var(--danger);
+  }
+
+  .choice-legit {
+    color: var(--ok);
+  }
+
+  .level-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .level-low {
+    background: color-mix(in srgb, var(--ok) 18%, var(--bg-elev));
+    color: var(--ok);
+  }
+
+  .level-medium {
+    background: color-mix(in srgb, var(--warn) 18%, var(--bg-elev));
+    color: var(--warn);
+  }
+
+  .level-high {
+    background: color-mix(in srgb, var(--danger) 18%, var(--bg-elev));
+    color: var(--danger);
+  }
+
+  .tone-low {
+    color: var(--ok);
+  }
+
+  .tone-medium {
+    color: var(--warn);
+  }
+
+  .tone-high {
+    color: var(--danger);
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.6rem 1rem;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+#check-result,
+#view-title {
+  scroll-margin-top: 6.5rem;
+}
+
+.flag-mark {
+  position: relative;
+  border-radius: 0.3rem;
+  background: var(--mark);
+  color: var(--ink);
+  padding: 0 0.15em;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+
+.flag-tip {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  top: calc(100% + 0.4rem);
+  width: min(18rem, 70vw);
+  border-radius: 0.8rem;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.flag-mark:hover .flag-tip,
+.flag-mark:focus .flag-tip,
+.flag-mark:focus-visible .flag-tip,
+.flag-mark.is-open .flag-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dial-track,
+.dial-value {
+  fill: none;
+  stroke-width: 12;
+}
+
+.dial-track {
+  stroke: var(--line);
+}
+
+.dial-value {
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 72px 72px;
+}
+
+.dial-low {
+  stroke: var(--ok);
+}
+
+.dial-medium {
+  stroke: var(--warn);
+}
+
+.dial-high {
+  stroke: var(--danger);
+}
+
+.radar-sweep {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dial-value {
+    transition: stroke-dashoffset 500ms ease;
+  }
+
+  .radar-sweep {
+    animation: sweep 5.5s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
