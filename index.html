@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="author" content="ClayFolks" />
+    <meta
+      name="description"
+      content="Paste a suspicious text or link. Scam Radar scores the risk and highlights red flags on your device. Nothing is uploaded."
+    />
+    <meta name="theme-color" content="#0c6b52" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Scam Radar" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Scam Radar — check a suspicious message privately</title>
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      try {
+        var stored = localStorage.getItem('scam-radar-theme')
+        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.classList.add('dark')
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        var theme = document.querySelector('meta[name="theme-color"]')
+        if (theme) theme.setAttribute('content', dark ? '#121410' : '#0c6b52')
+      } catch (error) {
+        /* Storage can be blocked. The app still runs. */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p>Scam Radar needs JavaScript so the check can run in your browser. Nothing you paste is uploaded.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
