@@ -6,6 +6,7 @@ import type { Analysis } from '../engine/types'
 import { HighlightedText } from './Highlighted'
 import { ScoreDial } from './ScoreDial'
 import { downloadShareCard } from './shareImage'
+import { ProPill, requirePro, usePro } from '../pro'
 import type { ThemeName } from './theme'
 
 export function Analyzer({ theme }: { theme: ThemeName }) {
@@ -13,6 +14,7 @@ export function Analyzer({ theme }: { theme: ThemeName }) {
   const [text, setText] = useState('')
   const [result, setResult] = useState<Analysis | null>(null)
   const [shareUrl, setShareUrl] = useState<string | null>(null)
+  const pro = usePro()
   const [shareError, setShareError] = useState('')
   const [copied, setCopied] = useState(false)
   const [manualCopy, setManualCopy] = useState('')
@@ -181,12 +183,24 @@ export function Analyzer({ theme }: { theme: ThemeName }) {
               </ul>
             )}
 
-            <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-muted">What to do next</h3>
-            <ol className="mt-3 list-decimal space-y-2 pl-5 text-ink">
-              {result.advice.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ol>
+            <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-muted">
+              What to do next {!pro && <ProPill />}
+            </h3>
+            {pro ? (
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-ink">
+                {result.advice.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            ) : (
+              <button
+                type="button"
+                className="mt-3 w-full rounded-2xl border border-dashed border-line px-4 py-4 text-left text-muted"
+                onClick={() => requirePro("'What to do next' advice")}
+              >
+                Tailored next steps for this message are part of Pro. <span className="font-semibold text-[var(--accent)]">Unlock Pro</span>
+              </button>
+            )}
 
             {result.links.length > 0 && (
               <div className="mt-6">
@@ -208,8 +222,15 @@ export function Analyzer({ theme }: { theme: ThemeName }) {
             )}
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" className="btn btn-primary" onClick={() => void saveCard()}>
-                Download share card
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  if (!pro && !requirePro('Share-card PNG export')) return
+                  void saveCard()
+                }}
+              >
+                Download share card {!pro && <ProPill />}
               </button>
               <button type="button" className="btn btn-ghost" onClick={() => void copySummary()}>
                 {copied ? 'Summary copied' : 'Copy summary'}

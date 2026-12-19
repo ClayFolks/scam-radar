@@ -6,6 +6,30 @@ Check a suspicious text, DM, email, or link before you trust it. Scam Radar scor
 
 It is meant for anyone who gets a weird message, including teens and their parents or grandparents. The wording stays short on purpose.
 
+## Free vs. Pro
+
+The web app is free for its core features (about 25–30% of the features). A one-time license key unlocks the rest.
+
+**Free for everyone:**
+
+- Paste a message and get the Low/Medium/High risk score
+- Highlighted clues with tap-to-explain
+- Link inspector (safety-critical, stays free)
+- First 5 of 18 quiz messages
+
+**Pro unlocks:**
+
+- 'What to do next' tailored advice
+- Quiz messages 6-18, streaks and full results
+- All 4 family scam guides (gift cards, delivery texts, codes/bank alerts, impersonation)
+- Share-card PNG export
+
+- [$4.99 App Pro License](https://payhip.com/b/qWMNb)
+- [$19.99 ClayFolks All-Access Pass (All 12 Apps)](https://payhip.com/b/DQT94)
+
+To activate, click **Unlock Pro** in the app and paste the license key from your Payhip download PDF.
+The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
+
 ## Screenshots
 
 ![Analyzer showing a high-risk message with highlighted clues and next steps](docs/screenshots/analyzer.png)

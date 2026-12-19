@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { guides } from '../data/content'
+import { ProPill, requirePro, usePro } from '../pro'
 
 export function Guides() {
-  const [open, setOpen] = useState(guides[0]?.id ?? '')
+  const pro = usePro()
+  const [open, setOpen] = useState(pro ? (guides[0]?.id ?? '') : '')
   return (
     <div className="mx-auto max-w-3xl">
       <h1 id="view-title" tabIndex={-1} className="font-display text-3xl text-ink sm:text-4xl">
@@ -22,14 +24,17 @@ export function Guides() {
                   className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left"
                   aria-expanded={expanded}
                   aria-controls={`guide-${guide.id}`}
-                  onClick={() => setOpen(expanded ? '' : guide.id)}
+                  onClick={() => {
+                    if (!pro && !requirePro('Family scam guides')) return
+                    setOpen(expanded ? '' : guide.id)
+                  }}
                 >
                   <span>
                     <span className="block font-display text-2xl text-ink">{guide.title}</span>
                     <span className="mt-1 block text-muted">{guide.lede}</span>
                   </span>
                   <span className="mt-1 text-sm font-semibold text-[var(--accent)]" aria-hidden="true">
-                    {expanded ? 'Close' : 'Open'}
+                    {!pro ? <ProPill /> : expanded ? 'Close' : 'Open'}
                   </span>
                 </button>
               </h2>

@@ -1,5 +1,9 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { quizItems, type QuizItem } from '../data/content'
+import { ProPill, requirePro, usePro } from '../pro'
+
+/** Free tier: the first 5 quiz messages. */
+export const FREE_QUIZ_COUNT = 5
 
 type Verdict = QuizItem['verdict']
 
@@ -20,6 +24,8 @@ export function Quiz() {
   const start = useRef<{ x: number; y: number } | null>(null)
   const locked = useRef(false)
   const item = quizItems[index]
+  const pro = usePro()
+  const freeDone = !pro && index >= FREE_QUIZ_COUNT
 
   function reset() {
     setIndex(0)
@@ -44,6 +50,12 @@ export function Quiz() {
   }
 
   function next() {
+    if (!pro && index + 1 >= FREE_QUIZ_COUNT) {
+      setIndex(FREE_QUIZ_COUNT)
+      setPicked(null)
+      setDrag(0)
+      return
+    }
     if (index + 1 >= quizItems.length) {
       setDone(true)
       return
@@ -83,6 +95,32 @@ export function Quiz() {
     setDrag(0)
     if (dx <= -80) choose('scam')
     else if (dx >= 80) choose('legit')
+  }
+
+  if (freeDone && !done) {
+    return (
+      <section className="mx-auto max-w-2xl card p-5 sm:p-7" aria-live="polite">
+        <h1 id="view-title" tabIndex={-1} className="font-display text-4xl text-ink">
+          Free round complete
+        </h1>
+        <p className="mt-3 text-lg text-ink">
+          You finished the first {FREE_QUIZ_COUNT} of {quizItems.length} messages and spotted {correctCount} of {FREE_QUIZ_COUNT}.
+        </p>
+        <button
+          type="button"
+          className="mt-5 w-full rounded-2xl border border-dashed border-line px-4 py-5 text-left text-muted"
+          onClick={() => requirePro('Quiz messages 6-' + quizItems.length)}
+        >
+          <span className="font-semibold text-ink">
+            Messages {FREE_QUIZ_COUNT + 1}-{quizItems.length}, streaks and full results <ProPill />
+          </span>
+          <span className="mt-1 block">Unlock Pro to keep playing the rest of the quiz.</span>
+        </button>
+        <button type="button" className="btn btn-primary mt-6" onClick={reset}>
+          Try the free round again
+        </button>
+      </section>
+    )
   }
 
   if (done) {
