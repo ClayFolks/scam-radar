@@ -79,3 +79,48 @@ export function buildAdvice(hits: FlagHit[], level: RiskLevel, truncated: boolea
   }
   return lines.slice(0, 7)
 }
+
+export type ScenarioKind = 'delivery' | 'bank' | 'support' | 'job'
+
+export function generateScamScenario(kind: ScenarioKind): { label: string; text: string } {
+  switch (kind) {
+    case 'delivery':
+      return {
+        label: 'SMS Delivery Trap',
+        text: 'USPS ALERT: Your package is held at the warehouse due to an incomplete address. Pay the $2.95 redelivery fee within 12 hours at http://usps-redeliver-verify.xyz or it will be returned immediately.',
+      }
+    case 'bank':
+      return {
+        label: 'Urgent Bank Alert',
+        text: 'FINAL NOTICE from Fraud Dept: A wire transfer of $1,840 was requested on your account. Reply with your 6-digit one-time verification code right now or click http://secure-bank-unlock.top to cancel.',
+      }
+    case 'support':
+      return {
+        label: 'Tech Support / Gift Card',
+        text: 'CRITICAL SECURITY WARNING: Your computer has been compromised. Call our support desk immediately and purchase $400 in Apple gift cards to unlock your encrypted files before permanent deletion.',
+      }
+    case 'job':
+      return {
+        label: 'Remote Job Overpayment',
+        text: 'Congratulations! You are hired for Remote Data Entry ($45/hr). Deposit the $2,500 check we emailed you today and send $1,900 back via Zelle or crypto to our equipment vendor right away.',
+      }
+  }
+}
+
+export function buildSafetyChecklist(score: number, level: string, hitTitles: string[]): string {
+  const lines = [
+    'Scam Radar — Personal Safety Checklist',
+    'Risk Score: ' + score + '/100 (' + level + ')',
+    '',
+    'Red flags detected in this message:',
+    ...(hitTitles.length ? hitTitles.map((t) => '  - ' + t) : ['  - No automated rule hits (still verify independently)']),
+    '',
+    'Immediate Safety Steps:',
+    '  [ ] Do NOT click links or download attachments from the message.',
+    '  [ ] Do NOT share one-time passcodes, PINs, SSN, or gift-card numbers.',
+    '  [ ] Contact the organization using the official number on your card or their real website.',
+    '  [ ] Block the sender and report spam/phishing in your messaging app.',
+    '  [ ] If you already sent money or credentials, contact your bank and change passwords immediately.',
+  ]
+  return lines.join('\n')
+}

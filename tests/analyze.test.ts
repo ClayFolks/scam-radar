@@ -192,3 +192,14 @@ describe('highlight segments', () => {
     expect(segments[1]?.hits.map((hit) => hit.ruleId)).toEqual(['a', 'b'])
   })
 })
+
+import { buildSafetyChecklist, generateScamScenario } from '../src/engine/advice'
+
+it('generateScamScenario and buildSafetyChecklist produce realistic flagged scenarios', () => {
+  const sc = generateScamScenario('bank')
+  const res = analyze(sc.text)
+  expect(res.score).toBeGreaterThan(20)
+  const checklist = buildSafetyChecklist(res.score, 'High', ['Urgency'])
+  expect(checklist).toContain('Scam Radar')
+  expect(checklist).toContain('Immediate Safety Steps')
+})

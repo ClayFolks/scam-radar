@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { quizById, tryExamples } from '../data/content'
 import { analyze } from '../engine/analyze'
+import { buildSafetyChecklist, generateScamScenario, type ScenarioKind } from '../engine/advice'
 import { groupHits, HIGH_AT, levelLabel, MEDIUM_AT, shareSummary } from '../engine/score'
 import type { Analysis } from '../engine/types'
 import { HighlightedText } from './Highlighted'
@@ -68,6 +69,20 @@ export function Analyzer({ theme }: { theme: ThemeName }) {
 
   const grouped = result ? groupHits(result.hits) : []
 
+  function downloadChecklist() {
+    if (!result) return
+    const content = buildSafetyChecklist(result.score, levelLabel(result.level), grouped.map((g) => g.title))
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'scam-radar-safety-checklist.txt'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section className="card p-5 sm:p-6">
@@ -119,6 +134,25 @@ export function Analyzer({ theme }: { theme: ThemeName }) {
               {example.label}
             </button>
           ))}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Practice scenario generator">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted">Generate practice scam:</span>
+          {(['delivery', 'bank', 'support', 'job'] as ScenarioKind[]).map((kind) => {
+            const sc = generateScamScenario(kind)
+            return (
+              <button
+                key={kind}
+                type="button"
+                className="chip"
+                onClick={() => {
+                  setText(sc.text)
+                  run(sc.text)
+                }}
+              >
+                ⚡ {sc.label}
+              </button>
+            )
+          })}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" className="btn btn-primary" data-testid="analyze-button" disabled={!text.trim()} onClick={() => run()}>
@@ -234,6 +268,9 @@ export function Analyzer({ theme }: { theme: ThemeName }) {
               </button>
               <button type="button" className="btn btn-ghost" onClick={() => void copySummary()}>
                 {copied ? 'Summary copied' : 'Copy summary'}
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={downloadChecklist}>
+                Download Safety Checklist
               </button>
             </div>
             <p className="mt-3 text-sm text-muted">The card and the summary leave out the message, so you can warn someone without forwarding the scam.</p>
